@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IQ Optimizer - Boost FPS & Eliminate Lag</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00d9ff;
+      --secondary: #8a2be2;
+      --dark: #0a0a1a;
+      --darker: #050510;
+      --light: #f0f8ff;
+    }
+    
+    body {
+      background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+      color: var(--light);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    .hero-gradient {
+      background: linear-gradient(135deg, rgba(0,217,255,0.1) 0%, rgba(138,43,226,0.1) 100%);
+    }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+    
+    .feature-card {
+      transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0, 217, 255, 0.2);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 217, 255, 0.4);
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .pulse-animation {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 217, 255, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(0, 217, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 217, 255, 0); }
+    }
+    
+    .fps-counter {
+      background: linear-gradient(135deg, rgba(255, 0, 0, 0.2) 0%, rgba(255, 165, 0, 0.2) 100%);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-weight: bold;
+    }
+    
+    .stat-card {
+      background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(138, 43, 226, 0.1) 100%);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .performance-meter {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    
+    .performance-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 4px;
+      transition: width 1.5s ease-in-out;
+    }
+    
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Header Section -->
+  <header class="pt-10 pb-6 px-4 text-center hero-gradient">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4">
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+          LAG? "STUTTER?
+        </span>
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto">
+        Just for games who work smoothly, faster gameplay.
+        <span class="font-bold text-cyan-300">IQ Optimizer</span> boosts FPS and fine-tunes your system, no upgrades needed.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row justify-center gap-4 mb-6">
+        <button class="btn-primary text-white px-8 py-4 rounded-full text-lg font-bold pulse-animation">
+          <i class="fas fa-download mr-2"></i> Download Free
+        </button>
+        <button class="btn-secondary text-white px-8 py-4 rounded-full text-lg font-bold">
+          Compare Plans
+        </button>
+      </div>
+      
+      <p class="text-gray-400 text-sm">
+        <i class="fab fa-windows mr-1"></i> Supports Windows 10 and Higher
+      </p>
+    </div>
+  </header>
+
+  <!-- Main UI Preview -->
+  <section class="py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="glass p-6 md:p-8 rounded-2xl">
+        <div class="flex flex-col md:flex-row gap-8">
+          <!-- Left Panel -->
+          <div class="md:w-1/3">
+            <h3 class="text-xl font-bold mb-4 text-cyan-300">Windows Back, BT12</h3>
+            
+            <div class="space-y-4 mb-6">
+              <div class="flex items-center justify-between">
+                <span class="text-gray-300">Backup</span>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-gray-300">Settings</span>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-gray-300">Backup Options</span>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-gray-300">Users</span>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+              </div>
+            </div>
+            
+            <div class="mb-6">
+              <h4 class="font-bold mb-2">Quick Overview</h4>
+              <div class="flex gap-2">
+                <button class="bg-cyan-500 text-white px-4 py-2 rounded-lg text-sm">OK</button>
+                <button class="bg-gray-700 text-white px-4 py-2 rounded-lg text-sm">OpenStack Now</button>
+              </div>
+            </div>
+            
+            <div class="text-center">
+              <button class="bg-purple-600 text-white px-4 py-2 rounded-lg w-full">
+                AddShort
+              </button>
+            </div>
+          </div>
+          
+          <!-- Right Panel -->
+          <div class="md:w-2/3">
+            <h2 class="text-2xl font-bold mb-4">Get the Best Out of Your Setup</h2>
+            <p class="text-gray-300 mb-6">
+              Your PC might be slow not from weak hardware, but from how Windows handles it. 
+              IQ Optimizer clears what holds it back, boosts responsiveness, and makes everything run smoother, especially in games.
+              No upgrades needed. Just smarter performance in one click.
+            </p>
+            
+            <div class="bg-gray-800 rounded-xl p-4 mb-6">
+              <h3 class="font-bold mb-2">No complex settings, No confusing menus, Just Results.</h3>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+              <div class="flex-1 text-center">
+                <div class="bg-gray-800 rounded-xl p-4 mb-2">
+                  <i class="fas fa-gamepad text-3xl text-cyan-400 mb-2"></i>
+                  <h4 class="font-bold">Pick Your Game</h4>
+                </div>
+              </div>
+              
+              <div class="flex-1 text-center">
+                <div class="bg-gray-800 rounded-xl p-4 mb-2">
+                  <i class="fas fa-rocket text-3xl text-green-400 mb-2"></i>
+                  <h4 class="font-bold">Optimized & Ready</h4>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-6 text-center">
+              <button class="btn-primary text-white px-6 py-3 rounded-lg font-bold">
+                <i class="fas fa-download mr-2"></i> Download & Launch
+              </button>
+              <p class="text-gray-400 text-sm mt-2">
+                Download IQ Optimizer and open it, everything loads instantly, ready to begin.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+        What <span class="text-cyan-300">IQ Optimizer</span> Actually Does.
+      </h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div class="glass feature-card p-6 rounded-2xl">
+          <div class="text-cyan-400 text-3xl mb-4">
+            <i class="fas fa-tachometer-alt"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">FPS Boost Engine</h3>
+          <p class="text-gray-300 text-sm mb-4">
+            Maximizes frame rates by reallocating system resources and stopping non-essential background tasks.
+          </p>
+          <div class="performance-meter">
+            <div class="performance-fill" style="width: 85%"></div>
+          </div>
+        </div>
+        
+        <div class="glass feature-card p-6 rounded-2xl">
+          <div class="text-green-400 text-3xl mb-4">
+            <i class="fas fa-memory"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Real-Time System Clean-Up</h3>
+          <p class="text-gray-300 text-sm mb-4">
+            Frees up RAM and CPU by disabling unnecessary processes while you play – no manual setup.
+          </p>
+          <div class="flex items-center justify-between text-xs text-gray-400">
+            <span>1:26 PM</span>
+            <span>Freeing RAM & CPU</span>
+          </div>
+        </div>
+        
+        <div class="glass feature-card p-6 rounded-2xl">
+          <div class="text-purple-400 text-3xl mb-4">
+            <i class="fas fa-wifi"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Network Optimizer</h3>
+          <p class="text-gray-300 text-sm mb-4">
+            Prioritizes gaming traffic and stabilizes your connection for lower ping and fewer lag spikes.
+          </p>
+          <div class="flex items-center justify-between">
+            <span class="fps-counter">2.18K</span>
+            <span class="text-gray-400 text-sm">1.0 db</span>
+          </div>
+        </div>
+        
+        <div class="glass feature-card p-6 rounded-2xl">
+          <div class="text-yellow-400 text-3xl mb-4">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Windows Tuning</h3>
+          <p class="text-gray-300 text-sm">
+            Adjusts Windows settings that typically bottleneck performance – from power plans to visual effects.
+          </p>
+          <div class="mt-4 text-center">
+            <div class="text-4xl font-bold text-green-400">Up to 40%</div>
+            <div class="text-xs text-gray-400">Performance Increase</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Performance Stats -->
+  <section class="py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="glass p-8 rounded-2xl">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-8">
+          See the <span class="text-cyan-300">Difference</span>
+        </h2>
+        
+        <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+          <div class="text-center">
+            <div class="stat-card mb-4">
+              <div class="text-4xl font-bold text-cyan-400">+65%</div>
+              <div class="text-gray-300 text-sm">FPS Increase</div>
+            </div>
+            <p class="text-gray-400 text-sm">Average performance boost in games</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="stat-card mb-4">
+              <div class="text-4xl font-bold text-green-400">-45%</div>
+              <div class="text-gray-300 text-sm">Loading Times</div>
+            </div>
+            <p class="text-gray-400 text-sm">Faster game and level loading</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="stat-card mb-4">
+              <div class="text-4xl font-bold text-purple-400">-80%</div>
+              <div class="text-gray-300 text-sm">Lag Spikes</div>
+            </div>
+            <p class="text-gray-400 text-sm">Smoother gameplay experience</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">
+        Ready to <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">Transform</span> Your Gaming?
+      </h2>
+      <p class="text-xl text-gray-300 mb-8">
+        No complex settings. No confusing menus. Just results.
+      </p>
+      <button class="btn-primary text-white px-10 py-4 rounded-full text-xl font-bold pulse-animation floating">
+        <i class="fas fa-bolt mr-2"></i> Download IQ Optimizer Now
+      </button>
+      <p class="text-gray-400 text-sm mt-4">
+        <i class="fab fa-windows mr-1"></i> Compatible with Windows 10, 11 and higher
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-4 text-center text-gray-500 text-sm">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+        <div class="mb-4 md:mb-0">
+          <span class="text-cyan-300 font-bold text-lg">IQ Optimizer</span>
+        </div>
+        <div class="flex gap-6 mb-4 md:mb-0">
+          <a href="#" class="text-gray-400 hover:text-cyan-300 transition">Privacy Policy</a>
+          <a href="#" class="text-gray-400 hover:text-cyan-300 transition">Terms of Service</a>
+          <a href="#" class="text-gray-400 hover:text-cyan-300 transition">Support</a>
+        </div>
+        <div class="flex gap-4">
+          <a href="#" class="text-gray-400 hover:text-cyan-300 transition text-xl"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-gray-400 hover:text-cyan-300 transition text-xl"><i class="fab fa-discord"></i></a>
+          <a href="#" class="text-gray-400 hover:text-cyan-300 transition text-xl"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <p>&copy; 2025 IQ Optimizer. All rights reserved. IQ Optimizer is not affiliated with Microsoft or Windows.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Simple animation for performance meters
+    document.addEventListener('DOMContentLoaded', function() {
+      const meters = document.querySelectorAll('.performance-fill');
+      meters.forEach(meter => {
+        // Reset width to 0 then animate to target width
+        const targetWidth = meter.style.width;
+        meter.style.width = '0%';
+        setTimeout(() => {
+          meter.style.width = targetWidth;
+        }, 500);
+      });
+      
+      // Add floating animation to feature cards on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('floating');
+          }
+        });
+      }, observerOptions);
+      
+      document.querySelectorAll('.feature-card').forEach(card => {
+        observer.observe(card);
+      });
+    });
+  </script>
+</body>
+</html>
